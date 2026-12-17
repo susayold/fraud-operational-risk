@@ -17,6 +17,7 @@ REQUIRED = [
     "validation/validation_report.md",
     "validation/validation_checks.csv",
     "validation/artifact_manifest_integrity.csv",
+    "testing/release_readiness_checklist.csv",
     "excel/Project5_FraudOperationalRisk_Model.xlsx",
     "reports/fraud_risk_committee_memo.md",
     "reports/operational_risk_committee_memo.md",
@@ -26,6 +27,19 @@ REQUIRED = [
     "data/review_samples/hybrid_decisions_sample.csv",
     "data/review_samples/alert_queue_sample.csv",
 ]
+
+
+def require_status_evidence(path: Path, column: str, expected: str, failures: list[str]) -> None:
+    """A header-only file is not evidence that any controls were checked."""
+    try:
+        rows = pd.read_csv(path, dtype=str, keep_default_na=False)
+    except (pd.errors.EmptyDataError, pd.errors.ParserError) as exc:
+        failures.append(f"{path.name}: unreadable CSV ({type(exc).__name__})")
+        return
+    if rows.empty or column not in rows.columns:
+        failures.append(f"{path.name}: no evidence rows or missing {column}")
+    elif not rows[column].eq(expected).all():
+        failures.append(f"{path.name}: expected {expected} for every {column}")
 
 
 def main() -> None:
@@ -52,9 +66,10 @@ def main() -> None:
 
     validation_path = ROOT / "validation/validation_checks.csv"
     if validation_path.exists():
-        validation = pd.read_csv(validation_path)
-        if not validation["status"].eq("PASS").all():
-            failures.append("Included final validation contains unresolved FAIL")
+        require_status_evidence(validation_path, "status", "PASS", failures)
+    integrity_path = ROOT / "validation/artifact_manifest_integrity.csv"
+    if integrity_path.exists():
+        require_status_evidence(integrity_path, "status", "PASS", failures)
 
     source_manifest = ROOT / "data_contract/source_manifest.csv"
     if source_manifest.exists():
@@ -65,9 +80,7 @@ def main() -> None:
 
     release_path = ROOT / "testing/release_readiness_checklist.csv"
     if release_path.exists():
-        release = pd.read_csv(release_path)
-        if "actual_organisational_approval" not in release.columns or not release["actual_organisational_approval"].eq("NO").all():
-            failures.append("Release checklist does not clearly mark organisational approval as NO")
+        require_status_evidence(release_path, "actual_organisational_approval", "NO", failures)
 
     drive_pattern = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/]")
     public_ext = {".py", ".md", ".csv", ".json", ".html", ".txt", ".log"}
