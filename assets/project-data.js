@@ -1,7 +1,7 @@
 window.PORTFOLIO_PROJECTS = {
   "5": {
     number: "05",
-    status: "Completed | Controls and validation passed",
+    status: "Completed | Archived author validation",
     statusClass: "complete",
     accent: "#b43c35",
     category: "Fraud Analytics & Operational Risk",
@@ -13,7 +13,7 @@ window.PORTFOLIO_PROJECTS = {
       { value: "0.7786", label: "Champion test PR-AUC" },
       { value: "84.93%", label: "Test fraud recall" },
       { value: "69.36%", label: "Test fraud-amount recall" },
-      { value: "228/228", label: "Validation checks passed" }
+      { value: "228/228", label: "Archived author checks passed" }
     ],
     business: {
       question: "How should Risk combine predictive ranking, deterministic controls and operational capacity to reduce fraud loss without unacceptable customer friction or unmanaged alert backlogs?",
@@ -40,7 +40,7 @@ window.PORTFOLIO_PROJECTS = {
       { title: "Lock economic alert threshold", text: "Choose the 0.50% validation alert-rate candidate using capacity, net benefit, recall, precision and amount-capture hierarchy.", evidence: "Untouched test alert rate 0.40%" },
       { title: "Build interpretable controls", text: "Generate synthetic observable features, 15 governed rules, reason codes, priorities, fallbacks and override policy.", evidence: "Rules do not recreate the hidden label" },
       { title: "Operate the alert queue", text: "Route hybrid alerts, test 250/day capacity, monitor SLA/backlog, record investigation outcomes and escalation.", evidence: "5,537 alerts; base backlog zero" },
-      { title: "Govern incidents and residual risk", text: "Link KRIs, 18 incidents, 10 scenarios, RCA, fairness/proxy review, UAT/SIT and management actions.", evidence: "228/228 final checks" }
+      { title: "Govern incidents and residual risk", text: "Link KRIs, 18 incidents, 10 scenarios, RCA, fairness/proxy review, UAT/SIT and management actions.", evidence: "228/228 checks in the archived author run" }
     ],
     resultTables: [
       {
@@ -94,12 +94,12 @@ window.PORTFOLIO_PROJECTS = {
       { src: "assets/images/p5-period-rate.png", alt: "Observed fraud rate by monitoring period", caption: "Stability review: outcome prevalence is checked across ordered monitoring periods." }
     ],
     validation: {
-      headline: "Content, integrity, testing and clean-package validation passed with no unresolved failures.",
+      headline: "The archived author run reported no unresolved failures. Its results are historical, not a new verification of this checkout.",
       cards: [
-        { title: "Validation", text: "228 of 228 checks passed with zero unresolved failures." },
-        { title: "Manifest", text: "180 of 180 artifacts passed integrity checks." },
-        { title: "Testing", text: "38 UAT, 18 SIT and 16 executable negative tests passed." },
-        { title: "Extraction", text: "The complete package was rebuilt end to end and passed integrity validation." }
+        { title: "Validation", text: "The archived author report records 228 of 228 checks passed." },
+        { title: "Manifest", text: "The archived portfolio report lists 180 manifest files. The separate review-package integrity CSV records 185 PASS rows." },
+        { title: "Testing", text: "The archived test results record 38 UAT, 18 SIT and 16 executable negative tests passed." },
+        { title: "Extraction", text: "The archive describes the package that was checked, not a rebuild of this checkout." }
       ]
     },
     limitations: [
@@ -118,7 +118,8 @@ window.PORTFOLIO_PROJECTS = {
       { label: "Fraud & Operational Risk README", type: "MD", href: "evidence/project-5/README.md", detail: "Architecture, results and claim boundary" },
       { label: "Executive project summary", type: "MD", href: "evidence/project-5/recruiter_summary.md", detail: "Concise business and risk summary" },
       { label: "Threshold recommendation", type: "MD", href: "evidence/project-5/threshold_recommendation_memo.md", detail: "Validation hierarchy and test outcome" },
-      { label: "Validation report", type: "MD", href: "evidence/project-5/validation_report.md", detail: "228/228 final result" },
+      { label: "Archived portfolio validation report", type: "MD", href: "evidence/project-5/validation_report.md", detail: "228 author checks; 180 manifest files in this report" },
+      { label: "Review-package integrity results", type: "CSV", href: "validation/artifact_manifest_integrity.csv", detail: "185 recorded PASS rows; historical CSV, not a fresh hash check" },
       { label: "Model comparison", type: "CSV", href: "evidence/project-5/model_comparison.csv", detail: "Champion and challenger metrics" }
     ],
     next: { href: "#artifacts", label: "Evidence pack", title: "Supporting evidence" }

@@ -2,6 +2,18 @@
   "use strict";
 
   const curated = {
+    "Completed | Archived author validation": "Hoàn tất | Kết quả tự kiểm tra đã lưu",
+    "Archived author checks passed": "Các kiểm tra đạt trong lần tự kiểm tra đã lưu",
+    "228/228 checks in the archived author run": "228/228 kiểm tra đạt trong lần tự kiểm tra đã lưu",
+    "The archived author run reported no unresolved failures. Its results are historical, not a new verification of this checkout.": "Lần tự kiểm tra đã lưu không ghi nhận lỗi chưa xử lý. Đây là kết quả lịch sử, không phải kết quả kiểm tra mới đối với mã nguồn hiện tại.",
+    "The archived author report records 228 of 228 checks passed.": "Báo cáo tự kiểm tra đã lưu ghi nhận 228/228 kiểm tra đạt.",
+    "The archived portfolio report lists 180 manifest files. The separate review-package integrity CSV records 185 PASS rows.": "Báo cáo portfolio đã lưu liệt kê 180 tệp trong danh mục. Tệp CSV kiểm tra tính toàn vẹn riêng của gói rà soát ghi nhận 185 dòng PASS.",
+    "The archived test results record 38 UAT, 18 SIT and 16 executable negative tests passed.": "Kết quả đã lưu ghi nhận 38 bài kiểm thử chấp nhận (UAT), 18 bài kiểm thử tích hợp (SIT) và 16 bài kiểm thử tình huống lỗi đã chạy đều đạt.",
+    "The archive describes the package that was checked, not a rebuild of this checkout.": "Hồ sơ đã lưu mô tả gói từng được kiểm tra, không phải bản dựng lại từ mã nguồn hiện tại.",
+    "Archived portfolio validation report": "Báo cáo tự kiểm tra portfolio đã lưu",
+    "228 author checks; 180 manifest files in this report": "228 kiểm tra do tác giả thực hiện; 180 tệp trong danh mục của báo cáo này",
+    "Review-package integrity results": "Kết quả kiểm tra tệp của gói rà soát",
+    "185 recorded PASS rows; historical CSV, not a fresh hash check": "185 dòng PASS đã ghi nhận; đây là tệp lịch sử, không phải lần đối chiếu mã băm mới",
     "FR": "FR",
     "Financial Risk Analytics": "Phân tích Rủi ro Tài chính",
     "Financial Risk Analytics Portfolio": "Danh mục Dự án Phân tích Rủi ro Tài chính",
