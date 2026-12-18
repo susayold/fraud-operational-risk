@@ -66,13 +66,13 @@ window.PORTFOLIO_PROJECTS = {
       },
       {
         title: "Operational control view",
-        note: "These are synthetic controls-testing results and are not represented as observed payment operations.",
+        note: "The rules-only and hybrid results use the same synthetic test set: 41,632 transactions, including 472 fraud labels. Queue and incident rows are separate simulations, not observed operations.",
         headers: ["Control", "Result", "Interpretation"],
         rows: [
-          ["Rules-only", "3.39% precision / 9.97% recall", "Rules add interpretable coverage without label leakage"],
-          ["Final hybrid test", "2.44% alert / 7.38% precision", "Model, anomaly and rule routing trade-off"],
-          ["Final hybrid capture", "15.89% count / 16.90% amount", "Synthetic control effectiveness"],
-          ["Base operations", "184.6 alerts/day vs 250 capacity", "No base backlog; stress breaches retained"],
+          ["Rules-only test", "2.39% precision / 7.42% recall", "35 fraud-labeled alerts out of 1,466 alerts; 35 of all 472 fraud-labeled transactions."],
+          ["Final hybrid test", "2.44% alert / 7.38% precision", "1,016 alerts out of 41,632 test transactions; 75 alerts had a fraud label."],
+          ["Final hybrid capture", "15.89% count / 16.90% amount", "75 of 472 fraud labels; amount captured is not loss prevented."],
+          ["Base operations", "184.6 alerts/day vs 250 capacity", "No end-of-day backlog in Base. The fraud-labeled arrival amount is not queued exposure or prevented loss."],
           ["Operational incidents", "18 incidents / 10 scenarios", "RCA, owner, action and residual risk documented"]
         ]
       }
@@ -120,6 +120,9 @@ window.PORTFOLIO_PROJECTS = {
       { label: "Threshold recommendation", type: "MD", href: "evidence/project-5/threshold_recommendation_memo.md", detail: "Validation hierarchy and test outcome" },
       { label: "Archived portfolio validation report", type: "MD", href: "evidence/project-5/validation_report.md", detail: "228 author checks; 180 manifest files in this report" },
       { label: "Review-package integrity results", type: "CSV", href: "validation/artifact_manifest_integrity.csv", detail: "185 recorded PASS rows; historical CSV, not a fresh hash check" },
+      { label: "Synthetic test comparison", type: "CSV", href: "outputs/hybrid_incremental_value.csv", detail: "Same test set for rules, model, anomaly and hybrid" },
+      { label: "Synthetic daily alert totals", type: "CSV", href: "outputs/alert_capacity_daily.csv", detail: "Arrivals and end-of-day backlog; archived amount is incoming only" },
+      { label: "Synthetic capacity sensitivity", type: "CSV", href: "outputs/operations_capacity_sensitivity.csv", detail: "Seven scenarios; two exceed modeled daily capacity" },
       { label: "Model comparison", type: "CSV", href: "evidence/project-5/model_comparison.csv", detail: "Champion and challenger metrics" }
     ],
     next: { href: "#artifacts", label: "Evidence pack", title: "Supporting evidence" }

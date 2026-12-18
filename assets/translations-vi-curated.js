@@ -2,6 +2,19 @@
   "use strict";
 
   const curated = {
+    "The rules-only and hybrid results use the same synthetic test set: 41,632 transactions, including 472 fraud labels. Queue and incident rows are separate simulations, not observed operations.": "So sánh quy tắc và phương án kết hợp dùng chung tập kiểm thử mô phỏng: 41.632 giao dịch, trong đó 472 giao dịch được gắn nhãn gian lận. Hàng đợi và sự cố là các mô phỏng riêng, không phải kết quả vận hành thực tế.",
+    "Rules-only test": "Chỉ dùng quy tắc",
+    "2.39% precision / 7.42% recall": "2,39% cảnh báo đúng / phát hiện 7,42% số ca gian lận",
+    "35 fraud-labeled alerts out of 1,466 alerts; 35 of all 472 fraud-labeled transactions.": "35 cảnh báo gắn nhãn gian lận trong 1.466 cảnh báo; phát hiện 35 trong tổng 472 giao dịch có nhãn gian lận.",
+    "1,016 alerts out of 41,632 test transactions; 75 alerts had a fraud label.": "1.016 cảnh báo trong 41.632 giao dịch kiểm thử; 75 cảnh báo có nhãn gian lận.",
+    "75 of 472 fraud labels; amount captured is not loss prevented.": "Phát hiện 75 trong 472 giao dịch có nhãn gian lận; giá trị phát hiện không phải tổn thất đã ngăn chặn.",
+    "No end-of-day backlog in Base. The fraud-labeled arrival amount is not queued exposure or prevented loss.": "Kịch bản cơ sở không có hồ sơ tồn cuối ngày. Giá trị giao dịch có nhãn gian lận mới vào không phải giá trị còn tồn hay tổn thất đã ngăn chặn.",
+    "Synthetic test comparison": "So sánh trên tập kiểm thử mô phỏng",
+    "Synthetic daily alert totals": "Tổng hợp cảnh báo mô phỏng theo ngày",
+    "Synthetic capacity sensitivity": "Kiểm tra sức chịu đựng của năng lực xử lý",
+    "Same test set for rules, model, anomaly and hybrid": "Cùng tập kiểm thử cho quy tắc, mô hình, phát hiện bất thường và phương án kết hợp",
+    "Arrivals and end-of-day backlog; archived amount is incoming only": "Cảnh báo mới và hồ sơ tồn cuối ngày; cột giá trị cũ chỉ tính giao dịch mới vào",
+    "Seven scenarios; two exceed modeled daily capacity": "Bảy kịch bản; hai kịch bản vượt năng lực xử lý giả định mỗi ngày",
     "Completed | Archived author validation": "Hoàn tất | Kết quả tự kiểm tra đã lưu",
     "Archived author checks passed": "Các kiểm tra đạt trong lần tự kiểm tra đã lưu",
     "228/228 checks in the archived author run": "228/228 kiểm tra đạt trong lần tự kiểm tra đã lưu",
